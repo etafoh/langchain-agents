@@ -3,8 +3,8 @@ kind: ClusterConfig
 
 metadata:
   # Replace <CLUSTER_NAME> and <REGION> with your values
-  name: <CLUSTER_NAME>
-  region: <REGION>
+  name: langchain-agent
+  region: us-east-1
   version: "1.31"
 
 iam:

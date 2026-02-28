@@ -20,7 +20,7 @@ spec:
       containers:
         - name: langchain-agents
           # Replace <DOCKERHUB_USERNAME> with your Docker Hub username
-          image: <DOCKERHUB_USERNAME>/langchain-agents:latest
+          image: etafoh/langchain-agents:latest
           ports:
             - containerPort: 8000
           env:

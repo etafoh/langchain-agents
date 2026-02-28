@@ -3,9 +3,9 @@ set -euo pipefail
 
 # ─── Configuration ────────────────────────────────────────────────────────────
 # Fill in these values before running
-DOCKERHUB_USERNAME=""    # e.g. "etafoh"
-AWS_REGION=""            # e.g. "us-east-1"
-CLUSTER_NAME=""          # must match cluster/eksctl-config.yaml
+DOCKERHUB_USERNAME="etafoh"    # e.g. "etafoh"
+AWS_REGION="us-east-1"            # e.g. "us-east-1"
+CLUSTER_NAME="langchain-agent"          # must match cluster/eksctl-config.yaml
 IMAGE_TAG="latest"
 IMAGE="${DOCKERHUB_USERNAME}/langchain-agents:${IMAGE_TAG}"
 
