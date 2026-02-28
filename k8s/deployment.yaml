@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: langchain-agents
+  namespace: langchain-agents
+  labels:
+    app: langchain-agents
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: langchain-agents
+  template:
+    metadata:
+      labels:
+        app: langchain-agents
+    spec:
+      imagePullSecrets:
+        - name: dockerhub-credentials
+      containers:
+        - name: langchain-agents
+          # Replace <DOCKERHUB_USERNAME> with your Docker Hub username
+          image: <DOCKERHUB_USERNAME>/langchain-agents:latest
+          ports:
+            - containerPort: 8000
+          env:
+            - name: OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: langchain-agents-secrets
+                  key: OPENAI_API_KEY
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "125m"
+            limits:
+              memory: "256Mi"
+              cpu: "250m"
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10

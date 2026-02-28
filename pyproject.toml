@@ -9,4 +9,6 @@ dependencies = [
     "langchain-core>=1.2.16",
     "langchain[anthropic,google-genai,minstralai,mistralai,openai]>=1.2.10",
     "python-dotenv>=1.2.1",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.34",
 ]
